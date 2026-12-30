@@ -120,14 +120,15 @@ func (r *Repository) IncrementAndCommit(version *semver.Version, incrementMode s
 
 }
 
-type PushToOriginOptions struct {
+type PushOptions struct {
+	Remote  string
 	Options map[string]string
 }
 
-func (r *Repository) PushToOrigin(opts PushToOriginOptions) error {
+func (r *Repository) Push(opts PushOptions) error {
 
 	return r.repository.Push(&git.PushOptions{
-		RemoteName: "origin",
+		RemoteName: opts.Remote,
 		Options:    opts.Options,
 	})
 }

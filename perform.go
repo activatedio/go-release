@@ -46,13 +46,13 @@ func Perform(config *Config) error {
 
 	if !config.SkipPush {
 
-		log.Println("pushing to origin")
-		if err := repo.PushToOrigin(PushToOriginOptions{Options: config.PushOptions}); err != nil {
+		log.Println("pushing to", config.Remote)
+		if err := repo.Push(PushOptions{Remote: config.Remote, Options: config.PushOptions}); err != nil {
 			return err
 		}
 
 	} else {
-		log.Println("not pushing to origin")
+		log.Println("not pushing to", config.Remote)
 	}
 
 	return nil
