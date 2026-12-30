@@ -46,7 +46,8 @@ Support yaml values are:
 | `increment` | Version to incremenet - major|minor|patch - defaults to minor |
 | `verify` | Command to run before tagging the project |
 | `perform` | Command to run to perform release |
-| `skip-push` | Skip push to origin |
+| `remote` | Git remote to push to (defaults to `origin`) |
+| `skip-push` | Skip pushing to the configured remote |
 
 The `verify` command is recommeded to check the project via compliation and any
 automated tests.

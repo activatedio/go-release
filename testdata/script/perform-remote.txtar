@@ -1,0 +1,16 @@
+exec git init --bare upstream.git
+exec git init -b main project
+cd project
+exec git config user.name Test
+exec git config user.email test@example.com
+exec git add .
+exec git commit -m initial
+exec git remote add upstream ../upstream.git
+exec go-release perform
+exec git --git-dir=../upstream.git show main:.version
+stdout 'v1.1.0'
+-- project/.go-release.yaml --
+remote: upstream
+verify: "true"
+-- project/.version --
+v1.0.0

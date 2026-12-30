@@ -17,6 +17,7 @@ const (
 )
 
 type Config struct {
+	Remote                  string            `yaml:"remote"`
 	Increment               string            `yaml:"increment"`
 	Verify                  string            `yaml:"verify"`
 	Perform                 string            `yaml:"perform"`
@@ -30,6 +31,7 @@ func LoadConfig() (*Config, error) {
 
 	config := &Config{
 		Increment: IncrementMinor,
+		Remote:    "origin",
 	}
 
 	y, err := os.ReadFile(path.Join(".", ".go-release.yaml"))
